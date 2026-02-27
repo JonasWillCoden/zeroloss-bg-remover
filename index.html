@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>High-Quality Background Remover</title>
+    <!-- Google Fonts for Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div class="background-mesh"></div>
+
+    <div class="container">
+        <header>
+            <h1>Zero-Loss <span class="highlight">Bg Remover</span></h1>
+            <p>100% Private. Full Quality. No Compression.</p>
+        </header>
+
+        <main>
+            <div id="drop-zone" class="drop-zone">
+                <input type="file" id="file-input" accept="image/png, image/jpeg, image/webp" hidden>
+                <div class="drop-content" id="drop-content">
+                    <div class="icon-container">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                    </div>
+                    <h3>Drag & Drop your image here</h3>
+                    <p>Or click to browse</p>
+                    <span class="file-limits">Supports JPG, PNG, WEBP</span>
+                </div>
+
+                <!-- Processing State -->
+                <div class="processing-state" id="processing-state" style="display: none;">
+                    <div class="loader"></div>
+                    <h3 id="status-text">Processing image...</h3>
+                    <p class="sub-status" id="sub-status-text">First run downloads the AI model locally (privacy
+                        guaranteed)</p>
+                    <div class="progress-container" id="progress-container" style="display: none;">
+                        <div class="progress-bar" id="progress-bar"></div>
+                    </div>
+                </div>
+
+                <!-- Result State -->
+                <div class="result-state" id="result-state" style="display: none;">
+                    <div class="image-comparison">
+                        <img id="result-image" src="" alt="Processed Image" class="checkered-bg">
+                    </div>
+                    <div class="actions">
+                        <button id="download-btn" class="btn primary-btn"><i class="fa-solid fa-download"></i> Download
+                            High-Res</button>
+                        <button id="reset-btn" class="btn secondary-btn"><i class="fa-solid fa-rotate-left"></i> Process
+                            Another</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by <a href="https://img.ly/showcases/cesdk/background-removal/web" target="_blank">@imgly</a> •
+                Runs entirely in your browser.</p>
+        </footer>
+    </div>
+
+    <!-- Custom Script -->
+    <script src="build.js"></script>
+</body>
+
+</html>

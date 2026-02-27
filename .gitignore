@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.DS_Store
+esbuild_output.txt
+build_output.txt
+build_output_utf8.txt
+build_output_win.txt
+build_output_win_utf8.txt

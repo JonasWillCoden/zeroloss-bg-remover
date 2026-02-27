@@ -1,0 +1,41 @@
+{
+  "name": "bgremover",
+  "version": "1.0.0",
+  "description": "",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "bundle": "esbuild app.js --bundle --outfile=build.js",
+    "build": "npm run bundle && electron-builder --win"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@imgly/background-removal": "^1.7.0"
+  },
+  "devDependencies": {
+    "electron": "^40.6.1",
+    "electron-builder": "^26.8.1",
+    "esbuild": "^0.27.3"
+  },
+  "build": {
+    "appId": "com.imgly.bgremover",
+    "productName": "Zero-Loss Bg Remover",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico"
+    },
+    "files": [
+      "index.html",
+      "main.js",
+      "styles.css",
+      "build.js",
+      "package.json"
+    ]
+  }
+}
